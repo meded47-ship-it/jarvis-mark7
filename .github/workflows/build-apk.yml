@@ -16,6 +16,9 @@ jobs:
       - name: Zip dosyasini ac
         run: unzip -q -o jarvis-android-studio-v2.zip
 
+      - name: XML kesme isaretini duzelt
+        run: sed -i "s/Jarvis'in/Jarvis asistaninin/g" jarvis-android-studio-v2/app/src/main/res/values/strings.xml
+
       - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
