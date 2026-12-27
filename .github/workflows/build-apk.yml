@@ -19,6 +19,11 @@ jobs:
       - name: XML kesme isaretini duzelt
         run: sed -i "s/Jarvis'in/Jarvis asistaninin/g" jarvis-android-studio-v2/app/src/main/res/values/strings.xml
 
+      - name: Gemini modelini guncelle
+        run: |
+          sed -i 's/gemini-2.0-flash/gemini-3.5-flash-lite/g' jarvis-android-studio-v2/app/src/main/java/com/jarvis/assistant/GeminiClient.kt
+          sed -i 's/gemini-2.5-flash/gemini-3.5-flash-lite/g' jarvis-android-studio-v2/app/src/main/java/com/jarvis/assistant/GeminiClient.kt
+
       - name: Java 17 kur
         uses: actions/setup-java@v4
         with:
